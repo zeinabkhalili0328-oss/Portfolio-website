@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/icon-removebg.png">
+</head>
+<body>
+    <header class="header">
+        
+        <div class="logo">
+            Z<span>K</span>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+        <nav class="navbar" id="navbar">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="overlay" id="overlay"></div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-image">
+            <img src="images/zeinab.jpg" alt="Zeinab Khalili">
+        </div>
+        <div class="hero-border"></div>
+        <div class="hero-text">
+            <h1>Hi, I'm<span>Zeinab Khalili</span></h1>
+            <h3>
+Frontend Developer
+
+
+
+</h3>
+            <p class="hero-tag">
+               I create modern, responsive, and user-friendly websites using HTML, CSS, JavaScript, and PHP. </p>
+            <p class="hero-tag"> Focused on clean code, responsive design, and great user experiences. </p>
+            <div class="space"></div>
+            <div class="hero-button">
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="#contact" class="btn-secondary">Contact Me</a>
+            </div>
+        </div>
+    
+    </section>
+
+
+    <section id="about" class="about reveal">
+        <h2>About Me</h2>
+        <div class="about-info">
+          
+
+<p>Computer Engineering student with a strong interest in Frontend Development.</p>
+<p>Currently learning HTML, CSS, JavaScript, PHP, and modern web development practices.</p>
+<p>Passionate about creating responsive, user-friendly interfaces and continuously improving my skills through personal projects.</p>
+<p>My goal is to contribute to international projects and build modern web applications.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="skills reveal">
+        <h2>Skills</h2>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>PHP</li>
+            <li>Python</li>
+            <li>C#</li>
+        </ul>
+    </section>
+    <section id="projects" class="projects reveal">
+        <h2>My Projects</h2>
+        <div class="project-container">
+            <div class="project-card">
+                <h3>Coffee Shop Website</h3>
+                <p> A responsive coffee shop landing page built with HTML, CSS, and JavaScript, featuring a modern layout and mobile-friendly design.</p>
+            </div>
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>Personal portfolio website showcasing projects, skills, and contact information with a modern responsive design.</p>
+            </div>
+        </div>
+    </section>
+    
+    
+    <section id="contact" class="contact reveal">
+        <h2>Get In touch</h2>
+        <form>
+            <input type="text" name="name" id="name" placeholder="Your Name" autocomplete="name" required> 
+            <input type="email" name="email" id="email" placeholder="Your Email" autocomplete="email" required>
+            <div class="textarea">
+            <textarea name="message" id="message" placeholder="your Message" required></textarea></div>
+            <button type="submit">Send</button>
+        </form>
+        <div class="social-icons">
+
+        <a href="#" title="View GitHub Profile">
+            <i class="fab fa-github"></i>
+        </a>
+
+
+   
+        <a href="#" title="Contact via Telegram">
+            <i class="fab fa-telegram"></i>
+        </a>
+    
+
+   
+        <a href="#" title="Follow on Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    
+    
+        <a href="#" title="Follow on Linkedin">
+            <i class="fab fa-linkedin"></i>
+        </a>
+       
+
+</div>
+    </section>
+
+    
+    <footer class="footer">
+        <p>© 2026 Zeinab. All rights reserved.</p>
+    </footer>
+
+
+<script>
+const toggle = document.getElementById("menu-toggle");
+const navbar = document.getElementById("navbar");
+const overlay = document.getElementById("overlay");
+
+function openMenu(){
+    navbar.classList.add("active");
+    overlay.classList.add("active");
+    toggle.innerHTML = "✕";
+}
+
+function closeMenu(){
+    navbar.classList.remove("active");
+    overlay.classList.remove("active");
+    toggle.innerHTML = "☰";
+}
+
+// toggle
+toggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    navbar.classList.contains("active") ? closeMenu() : openMenu();
+});
+
+// overlay
+overlay.addEventListener("click", closeMenu);
+
+// outside click
+document.addEventListener("click", (e) => {
+    if (!navbar.contains(e.target) && !toggle.contains(e.target)) {
+        closeMenu();
+    }
+});
+
+
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll(){
+    const windowHeight = window.innerHeight;
+
+    reveals.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+
+        if(elementTop < windowHeight - 100){
+            el.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+
+revealOnScroll();
+
+</script>
+</body>
+</html>
